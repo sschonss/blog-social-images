@@ -1,0 +1,39 @@
+name: Imagens para redes
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: URL do artigo (https://luizschons.com/...)
+        required: true
+        type: string
+      lang:
+        description: Idioma dos rótulos (pt-br ou en). Vazio detecta sozinho.
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Gerar PNGs
+        run: |
+          args=(node generate.js "${{ inputs.url }}" --out out)
+          if [ -n "${{ inputs.lang }}" ]; then
+            args+=(--lang "${{ inputs.lang }}")
+          fi
+          "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: social-images
+          path: out/*.png
+          if-no-files-found: error
