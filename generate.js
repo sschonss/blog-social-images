@@ -25,6 +25,8 @@ Opções:
   --refresh-photo        Baixa de novo a foto do Sessionize
   --formats <lista>      story, feed, linkedin (padrão: os três)
   --guides               Desenha a zona segura do story
+  --title <texto>        Troca o título do artigo na imagem
+  --description <texto>  Troca a descrição (resumo) do artigo na imagem
 
 Exemplos:
   npm run generate -- https://luizschons.com/pt-br/posts/agents-dont-escape/
@@ -36,6 +38,8 @@ function parseArgs(argv) {
   const options = {
     input: "",
     lang: "",
+    title: "",
+    description: "",
     photo: "",
     outDir: "out",
     formats: Object.keys(FORMATS),
@@ -54,6 +58,8 @@ function parseArgs(argv) {
     };
     if (arg === "--help" || arg === "-h") options.help = true;
     else if (arg === "--lang") options.lang = next();
+    else if (arg === "--title") options.title = next();
+    else if (arg === "--description") options.description = next();
     else if (arg === "--photo") options.photo = next();
     else if (arg === "--out") options.outDir = next();
     else if (arg === "--formats") {
@@ -96,6 +102,8 @@ async function main() {
 
   const article = await loadArticle(options.input);
   if (options.lang) article.lang = normalizeLang(options.lang);
+  if (options.title) article.title = options.title.trim();
+  if (options.description) article.description = options.description.trim();
   if (!article.title) throw new Error("Não encontrei o título do artigo.");
 
   const photo = await loadAuthorPhoto({ photo: options.photo, refresh: options.refreshPhoto });

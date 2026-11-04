@@ -42,6 +42,7 @@ npm run generate -- <url-ou-arquivo.md> \
 - `--lang pt-br` ou `--lang en` força os rótulos. Sem isso, o idioma vem do `lang` / `og:locale` da página, de `/pt-br/` na URL, ou do sufixo `.pt-br.md`.
 - `--formats story` gera só o story.
 - `--photo` troca a foto do autor. Sem essa opção, o comando usa `assets/author.jpg` (cache de `photoLargeUrl` do [Sessionize](https://sessionize.com/api/speaker/json/2n3e2etaad)).
+- `--title "..."` e `--description "..."` trocam o título e o resumo que aparecem na imagem, sem mexer no artigo. Úteis quando a descrição do front matter é longa demais para divulgar.
 - `--refresh-photo` baixa a foto de novo e atualiza o cache.
 
 De um artigo, o gerador lê título, descrição, data, tags, série e idioma. No Markdown isso vem do front matter. Na URL, vem das meta tags (`og:title`, `og:description`, `article:published_time`, `keywords`) e do HTML da página (tags e série).
