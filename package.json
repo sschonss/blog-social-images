@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "build": "node build-site.js",
     "generate": "node generate.js",
     "test": "node --test"
   },
@@ -18,6 +19,7 @@
     "satori": "^0.18.3"
   },
   "devDependencies": {
+    "esbuild": "^0.27.0",
     "pngjs": "^7.0.0"
   }
 }

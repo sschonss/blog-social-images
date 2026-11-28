@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Imagens para o blog | Luiz Schons</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">LUIZSCHONS.COM</p>
+        <h1>Do artigo para as redes.</h1>
+        <p>Escolha um artigo, ajuste o texto e baixe suas imagens. Tudo acontece no navegador, sem login.</p>
+      </header>
+      <form id="generator">
+        <label for="article">Artigo</label>
+        <select id="article" required disabled><option value="">Carregando artigos...</option></select>
+        <label for="article-url">Ou cole a URL de um Markdown público do GitHub</label>
+        <input id="article-url" type="url" placeholder="https://github.com/autor/repo/blob/main/artigo.pt-br.md" required>
+        <button id="load-url" type="button" disabled>Carregar URL</button>
+        <p>Links do GitHub e Raw são aceitos. O Markdown deve ter título no front matter; a descrição é opcional.</p>
+        <label for="title">Título da imagem</label>
+        <input id="title">
+        <label for="description">Descrição da imagem</label>
+        <textarea id="description" rows="3"></textarea>
+        <label for="format">Formato</label>
+        <select id="format">
+          <option value="all">Todos os formatos</option>
+          <option value="story">Instagram Story · 1080 × 1920</option>
+          <option value="feed">Instagram Feed · 1080 × 1350</option>
+          <option value="linkedin">LinkedIn · 1200 × 627</option>
+        </select>
+        <div class="actions">
+          <button id="generate" type="submit" disabled>Gerar imagens</button>
+          <a id="permalink" hidden>Link para gerar este artigo</a>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite">Carregando...</p>
+      <section id="results" aria-label="Imagens geradas"></section>
+      <footer>
+        <p>A lista acompanha os artigos publicados de sschonss/meu-blog e é atualizada diariamente.</p>
+        <a href="https://github.com/sschonss/blog-social-images">Código no GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>

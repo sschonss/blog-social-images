@@ -1,3 +1,5 @@
 node_modules/
 out/
+dist/
+.blog/
 .DS_Store
